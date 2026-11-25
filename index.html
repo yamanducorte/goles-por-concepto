@@ -516,6 +516,12 @@ dialog.pl[open]{animation:mvCajon .32s cubic-bezier(.2,.8,.2,1) both}dialog.pl.o
 @media(max-width:560px){dialog.pl[open]{animation-name:mvHoja}dialog.pl.out{animation-name:mvHojaF}}}
 @keyframes mvCajon{from{transform:translateX(100%)}}@keyframes mvCajonF{to{transform:translateX(100%)}}@keyframes mvHoja{from{transform:translateY(100%)}}@keyframes mvHojaF{to{transform:translateY(100%)}}
 
+.sg-add{display:flex;justify-content:flex-end;margin:0 0 10px}.sg-del{margin-bottom:6px;align-self:flex-start}
+dialog.sgd{margin:auto;width:min(420px,calc(100vw - 24px));border:1px solid var(--cal-fuerte);border-radius:18px;background:var(--panel);color:var(--tiza);padding:20px}dialog.sgd::backdrop{background:rgba(0,0,0,.55)}
+.sgd h3{font-family:var(--cond);font-size:24px;margin:0 0 12px}.sgd .flabel{display:block;margin:12px 0 5px}.sgd select,.sgd input[type=date],.sgd input[list]{width:100%}
+.sg-op{display:flex;flex-wrap:wrap;gap:6px}.sg-op label{flex:1 1 30%}.sg-op input{position:absolute;opacity:0}.sg-op span{display:block;text-align:center;padding:10px 6px;border:1px solid var(--cal-fuerte);border-radius:10px;font-size:14px;cursor:pointer}.sg-op input:checked+span{background:var(--oro);color:#241a03;border-color:var(--oro);font-weight:700}.sg-op input:focus-visible+span{outline:2px solid var(--tiza);outline-offset:2px}
+.sg-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sgd .modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media (prefers-reduced-motion:no-preference){dialog.sgd[open]{animation:mvPop .25s cubic-bezier(.2,.9,.3,1.1) both}}
 </style>
 <style id="intro-css">
 #introGate{position:fixed;inset:0;z-index:10000;background:#050b06;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .7s}
@@ -784,6 +790,34 @@ document.addEventListener("click",e=>{
 function marcar(e,on){ const r = e.target.closest && e.target.closest(".dz-r"); if(!r) return; const a = r.closest(".dz").querySelectorAll(".dz-a")[[...r.parentElement.querySelectorAll(".dz-r")].indexOf(r)]; if(a) a.classList.toggle("on",on); }
 ["pointerover","focusin"].forEach(n=>document.addEventListener(n,e=>marcar(e,true)));
 ["pointerout","focusout"].forEach(n=>document.addEventListener(n,e=>marcar(e,false)));
+function abrirPartidoSG(){
+  const cat = CATIDS.includes(ui.view) ? ui.view : CATIDS[0];
+  const d = document.createElement("dialog"); d.className = "sgd"; d.setAttribute("aria-labelledby","sgT");
+  d.innerHTML = '<form method="dialog"><h3 id="sgT">Partido sin goles</h3>'
+    +'<label class="flabel" for="sgCat">Categoría</label><select id="sgCat">'+CATS.map(c=>'<option value="'+c.id+'"'+(c.id===cat?' selected':'')+'>'+c.label+'</option>').join("")+'</select>'
+    +'<span class="flabel">Qué pasó</span><div class="sg-op">'
+    +[["M","No marcamos"],["R","No nos marcaron"],["MR","0 a 0"]].map((o,i)=>'<label><input type="radio" name="sgT" value="'+o[0]+'"'+(i===(ui.fTipo==="R"?1:0)?' checked':'')+'><span>'+o[1]+'</span></label>').join("")+'</div>'
+    +'<label class="flabel" for="sgRival">Rival</label><input id="sgRival" list="sgRivales" autocomplete="off" placeholder="Nacional"><datalist id="sgRivales">'+rivalesConocidos().map(r=>'<option value="'+esc(r)+'">').join("")+'</datalist>'
+    +'<div class="sg-2"><div><label class="flabel" for="sgFecha">Fecha</label><input id="sgFecha" type="date" min="2026-01-01" max="2026-12-31"></div>'
+    +'<div><label class="flabel" for="sgFase">Torneo</label><select id="sgFase"><option value="">—</option><option>Apertura</option><option>Clausura</option><option>Amistoso</option></select></div></div>'
+    +'<div class="ferr" id="sgErr"></div><div class="modal-foot"><button type="button" class="btn" value="x" id="sgNo">Cancelar</button><button type="submit" class="btn primary" value="ok">Guardar partido</button></div></form>';
+  document.body.appendChild(d);
+  d.addEventListener("close",()=>d.remove());
+  d.querySelector("#sgNo").onclick = ()=>d.close();
+  d.querySelector("form").onsubmit = e=>{
+    e.preventDefault();
+    const c = d.querySelector("#sgCat").value, rival = d.querySelector("#sgRival").value.trim(), fecha = d.querySelector("#sgFecha").value || null;
+    const fase = d.querySelector("#sgFase").value, t = d.querySelector('input[name="sgT"]:checked').value;
+    if(!rival){ d.querySelector("#sgErr").textContent = "Falta el rival."; d.querySelector("#sgRival").focus(); return; }
+    const repetido = state.matches.concat(state.goals).some(x=>x.cat===c && (x.rival||"").toLowerCase()===rival.toLowerCase() && fecha && x.fecha===fecha && t.includes(x.tipo));
+    if(repetido){ d.querySelector("#sgErr").textContent = "Ya hay un partido con ese rival en esa fecha."; return; }
+    const orden = Math.max(0,...state.goals.concat(state.matches).filter(x=>x.cat===c).map(x=>x.orden||0))+1;
+    [...t].forEach(tipo=>{ const m = {id:uid(), cat:c, tipo, rival, fecha, orden, sg:true}; if(fase) m.fase = fase; state.matches.push(m); delete sync.tomb["m:"+m.id]; });
+    sync.dirty = true; save(); d.close();
+    ui.view = c; ui.fTag = null; ui.fCon = null; render(); toast("Partido guardado");
+  };
+  d.showModal(); setTimeout(()=>d.querySelector("#sgRival").focus(),40);
+}
 const conOk = it => !ui.fCon || ui.fCon.tag!==ui.fTag || (it.tags||[]).includes(ui.fCon.con);
 function filtroTxt(){ return ui.fTag && ui.fTag!=="__none__" ? '<div class="fl-on"><span>Filtrando: <b>'+esc(ui.fTag)+'</b>'+(ui.fCon&&ui.fCon.tag===ui.fTag?' dentro de <b>'+esc(ui.fCon.con)+'</b>':'')+'</span><button type="button" class="btn" data-act="quitarf">Quitar filtro</button></div>' : ""; }
 function golesFiltradosTotales(){
@@ -1440,7 +1474,7 @@ function matchCard(g, forceOpen){
           <span class="att-size">${fmtKB(f.size||0)}</span>
           <button type="button" class="iconb" data-act="delatt" data-key="${esc(g.key)}" data-id="${esc(f.id)}" title="Quitar archivo" aria-label="Quitar archivo">✕</button>
         </div>`).join("")}
-        <button type="button" class="btn att-add" data-act="addatt" data-key="${esc(g.key)}">+ Adjuntar HTML</button>
+        ${g.goals.length===0?`<button type="button" class="btn sg-del" data-act="sgdel" data-key="${esc(g.key)}">Quitar partido</button>`:""}<button type="button" class="btn att-add" data-act="addatt" data-key="${esc(g.key)}">+ Adjuntar HTML</button>
       </div>
     </div></div>
   </div>`;
@@ -1515,6 +1549,7 @@ function renderCategoria(cat){
     <div class="sec-t"><h2>${ui.fTag&&ui.fTag!=="__none__"?`Goles · ${groups.reduce((a,g)=>a+g.goals.filter(x=>x.tipo===ui.fTipo&&(x.tags||[]).includes(ui.fTag)&&conOk(x)).length,0)}`:`Partidos · ${groups.length}`}</h2><div class="rule"></div></div>
     ${filtroTxt()}
     ${rvBar}
+    <div class="sg-add"><button type="button" class="btn" data-act="sgnew">+ Partido sin goles</button></div>
     <div class="filters">
       <div class="chipsbar">
         <button type="button" class="chipsnav" data-chipsnav="-1" aria-label="Ver etiquetas anteriores">‹</button>
@@ -1947,6 +1982,14 @@ $("#app").addEventListener("click", e => {
   }
   else if(act==="addatt"){ ui.attKey = b.dataset.key; $("#attInput").value = ""; $("#attInput").click(); }
   else if(act==="openatt"){ openAttachment(b.dataset.id); }
+  else if(act==="sgnew"){ abrirPartidoSG(); }
+  else if(act==="sgdel"){
+    const g = buildGroups(ui.view).find(x=>x.key===b.dataset.key); if(!g || g.goals.length) return;
+    if(!confirm("¿Quitar el partido sin goles vs "+(g.rival||"rival")+"?")) return;
+    const ids = new Set(g.matches.map(m=>m.id)), now = Date.now();
+    state.matches = state.matches.filter(m=>!ids.has(m.id)); ids.forEach(id=>sync.tomb["m:"+id]=now);
+    sync.dirty = true; save(); render(); toast("Partido quitado");
+  }
   else if(act==="delatt"){
     const k = b.dataset.key, id = b.dataset.id;
     const f = (state.attach[k]||[]).find(x=>x.id===id);
