@@ -468,6 +468,54 @@ footer.pie{border-top:1px solid var(--cal);padding:14px 0 22px;color:var(--tiza3
 .pfoot{margin-top:16px;padding-top:8px;border-top:1px solid #E2E6DF;font-size:9.5px;color:#9aa192;display:flex;justify-content:space-between}
 /* ---------- pantalla de acceso ---------- */
   color:var(--tiza);font-size:15px;text-align:center;margin-bottom:12px}
+.dz-g{min-width:0;background:var(--panel2);border:1px solid var(--cal);border-radius:14px;padding:4px 4px 8px;margin-bottom:8px}.dz-g>.drow{width:100%}.drows{align-items:start}.dash .drows:has(.dz-g){gap:8px}
+.drow{cursor:pointer}.dz-play{font-style:normal;font-size:11px;margin-right:7px;color:var(--tiza2)}
+.dz{padding:2px 10px 0}.dz-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--tiza2);border-top:1px dashed var(--cal-fuerte);padding:7px 0 3px}.dz-h b{font-family:var(--cond);font-size:22px;color:var(--tiza)}
+.dz-r{display:grid;grid-template-columns:minmax(0,1fr) 34% 26px;gap:10px;align-items:center;width:100%;text-align:left;font-size:13px;min-height:34px;padding:4px 0}.dz-r:hover .dz-l{text-decoration:underline}.dz-r b{text-align:right;font-family:var(--cond);font-size:18px}
+.dz-t{height:8px;border-radius:99px;background:var(--campo);overflow:hidden}.dz-t i{display:block;height:100%;border-radius:99px;background:var(--afavor);opacity:.6}.dz-g.R .dz-t i{background:var(--encontra)}
+.dz summary{cursor:pointer;font-size:12px;color:var(--tiza2);padding:8px 0}.dz-o{font-size:12px;color:var(--tiza2);padding:6px 0}.dz-z{font-size:12px;color:var(--tiza2);padding:8px 10px;text-align:left}
+dialog.pl{margin:auto;width:min(680px,calc(100vw - 20px));max-height:88vh;padding:0;border:1px solid var(--cal-fuerte);border-radius:16px;background:var(--panel);color:var(--tiza);overflow:auto}dialog.pl::backdrop{background:rgba(0,0,0,.7)}
+.pl-h{position:sticky;top:0;background:var(--panel);display:flex;justify-content:space-between;gap:12px;padding:14px 16px 8px;z-index:1}.pl-h b{font-family:var(--cond);font-size:24px;line-height:1.1}.pl small{display:block;font-size:13px;color:var(--tiza2)}.pl-x{width:40px;height:40px;flex:none;font-size:18px}
+.pl-p{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 12px}.pl-p a{flex:1;text-align:center;background:var(--oro);color:#14200f;font-weight:700;text-decoration:none;border-radius:10px;padding:11px;white-space:nowrap}
+.pl-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:0 16px 16px}.pl-i{text-decoration:none;background:var(--panel2);border-radius:10px;overflow:hidden;display:block}.pl-i img,.pl-n{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--campo)}.pl-i>span:last-child{display:block;padding:7px 9px;font-size:13px}
+.drows>*{width:100%}.filtrados{scroll-margin-top:150px}.fl-on{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;font-size:14px}.fl-c{font-family:var(--cond);font-size:18px;margin:14px 0 6px}.fl-tot .mc-drag{display:none}.dz{padding:0 10px}.dz .dz-z{padding:8px 0}
+
+.dz-g{position:relative;background:none;border:0;border-radius:16px;padding:0;margin:0;transition:background .25s}.dz-g:has(.dz[open]){background:var(--panel2);padding-bottom:10px}
+.dz-g>.drow{padding-right:58px}.drow{transition:background .2s}.drow:hover{background:var(--panel2)}
+.dz{padding:0}.dz>summary{position:absolute;top:15px;right:8px;width:40px;height:40px;padding:0;border-radius:50%;list-style:none;display:grid;place-items:center;color:var(--tiza2);transition:background .2s,color .2s}.dz>summary::-webkit-details-marker{display:none}.dz>summary::after{content:none!important}.dz>summary:hover{background:var(--panel3);color:var(--tiza)}
+.dz>summary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.dz[open]>summary svg{transform:rotate(180deg)}
+.dz-in{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:start;padding:6px 12px 4px}.dz-dona{width:118px;height:118px;position:sticky;top:150px}.dz-dona text{font-family:var(--cond);font-weight:700;font-size:28px;fill:var(--tiza)}
+.dz-a{fill:none;stroke:var(--afavor);stroke-width:12;opacity:var(--o);transition:stroke-width .2s,opacity .2s}.R .dz-a{stroke:var(--encontra)}.dz-a.on{stroke-width:16;opacity:1}
+.dz-r{grid-template-columns:10px minmax(0,1fr) auto;gap:3px 9px;padding:6px 8px;border-radius:10px;font-size:14px;transition:background .2s}.dz-r:hover{background:var(--panel3)}.dz-r:hover .dz-l{text-decoration:none}
+.dz-d{width:9px;height:9px;border-radius:50%;background:var(--afavor);opacity:var(--o)}.R .dz-d{background:var(--encontra)}.dz-r .dz-t{grid-column:2/-1;height:4px}.dz-r .dz-t i{opacity:var(--o)}
+.dz-all{display:block;margin:8px auto 2px;padding:8px 16px;min-height:38px;border-radius:99px;border:1px solid var(--cal-fuerte);font-size:13px;color:var(--tiza2);transition:color .2s,border-color .2s}.dz-all:hover{color:var(--tiza);border-color:var(--oro)}
+.dz-tot{display:flex;justify-content:space-between;align-items:baseline;padding:10px;font-size:14px;color:var(--tiza2)}.dz-tot b{font-family:var(--cond);font-size:24px;color:var(--tiza)}.dz .dz-z{padding:8px 20px}
+.pl-i{transition:transform .2s}.pl-i img{transition:transform .35s}.pl-i:hover img{transform:scale(1.06)}
+@media(max-width:480px){.dz-in{grid-template-columns:1fr;justify-items:center}.dz-dona{position:static}.dz-rows{width:100%}}
+@media (prefers-reduced-motion:no-preference){
+.mov .drow .drow-bar{transform-origin:left;animation:mvBar .9s cubic-bezier(.2,.8,.2,1) both paused}.mov .drow.in .drow-bar{animation-play-state:running}
+.mov .drow{animation:mvSube .5s ease-out both paused}.mov .drow.in{animation-play-state:running}
+.dz.just[open] .dz-in{animation:mvSube .35s ease-out both}.dz.just[open] .dz-dona{animation:mvDona .7s cubic-bezier(.2,.8,.2,1) both}
+.dz.just[open] .dz-a{animation:mvArco .7s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--i)*60ms)}
+.dz.just[open] .dz-r{animation:mvLado .4s ease-out both;animation-delay:calc(min(var(--i),12)*50ms + 100ms)}.dz.just[open] .dz-r .dz-t i{transform-origin:left;animation:mvBar .7s ease-out both;animation-delay:calc(min(var(--i),12)*50ms + 250ms)}
+dialog.pl[open]{animation:mvPop .28s cubic-bezier(.2,.9,.3,1.1) both}dialog.pl[open]::backdrop{animation:mvFade .25s both}.pl-i{animation:mvSube .4s ease-out both;animation-delay:calc(var(--i)*35ms + 80ms)}
+.filtrados .gl-row.hl{animation:mvFade .6s ease-out both}
+}
+@keyframes mvBar{from{transform:scaleX(0)}}@keyframes mvSube{from{opacity:0;transform:translateY(14px)}}@keyframes mvLado{from{opacity:0;transform:translateX(-14px)}}@keyframes mvFade{from{opacity:0}}@keyframes mvPop{from{opacity:0;transform:scale(.94) translateY(16px)}}@keyframes mvDona{from{transform:rotate(-60deg) scale(.8)}}@keyframes mvArco{from{stroke-dasharray:0 var(--p)}}
+@media print{.mov .drow,.mov .drow-bar{animation:none!important}}
+
+
+dialog.pl{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100vw);height:100dvh;max-height:none;max-width:none;border:0;border-left:1px solid var(--cal-fuerte);border-radius:20px 0 0 20px;overflow-y:auto;overscroll-behavior:contain}dialog.pl::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(2px)}
+.pl-h{padding:18px 18px 10px}.pl-h b{font-size:28px}.pl-x{border-radius:50%}.pl-x:hover{background:var(--panel3)}
+.pl-p{padding:4px 18px 14px}.pl-p a{flex:1 1 170px}.pl-ver{flex:1 1 130px;border:1px solid var(--cal-fuerte);border-radius:10px;padding:10px;font-size:14px;color:var(--tiza2)}.pl-ver:hover{color:var(--tiza);border-color:var(--oro)}
+.pl-l{display:flex;flex-direction:column;gap:8px;padding:0 18px 24px}.pl-i{display:grid;grid-template-columns:136px minmax(0,1fr);gap:0;border-radius:14px}.pl-i>img,.pl-i>.pl-n{height:100%;min-height:78px;aspect-ratio:auto}.pl-i>span:last-child{padding:9px 12px}.pl-i:hover{background:var(--panel3)}.pl-i b{font-size:15px}
+.pl-t{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:5px}.pl-t em{font-style:normal;font-size:12px;color:var(--tiza2)}.pl-t em.on{color:var(--oro);font-weight:700}
+@media(max-width:560px){dialog.pl{inset:auto 0 0 0;width:100vw;height:auto;max-height:86dvh;border-left:0;border-top:1px solid var(--cal-fuerte);border-radius:22px 22px 0 0}}
+@media (prefers-reduced-motion:no-preference){
+dialog.pl[open]{animation:mvCajon .32s cubic-bezier(.2,.8,.2,1) both}dialog.pl.out{animation:mvCajonF .2s ease-in both}dialog.pl.out::backdrop{opacity:0;transition:opacity .2s}
+@media(max-width:560px){dialog.pl[open]{animation-name:mvHoja}dialog.pl.out{animation-name:mvHojaF}}}
+@keyframes mvCajon{from{transform:translateX(100%)}}@keyframes mvCajonF{to{transform:translateX(100%)}}@keyframes mvHoja{from{transform:translateY(100%)}}@keyframes mvHojaF{to{transform:translateY(100%)}}
+
 </style>
 <style id="intro-css">
 #introGate{position:fixed;inset:0;z-index:10000;background:#050b06;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .7s}
@@ -650,12 +698,101 @@ const CONCEPT_TAGS = [
   "Centro costado","Centro centro","Centro cruzado","Juego aéreo","Gol de salida",
   "Saque lateral","Pelota quieta","Remate media distancia",
   "Contragolpe","Penal","Pérdidas en salida","Pressing alto y transición inmediata",
-  "ZF ataque vertical","Pase filtrado","Duelo ganado","Duelo perdido"
+  "ZF ataque vertical","Juego en profundidad","Pase filtrado","Duelo ganado","Duelo perdido"
 ];
 /* Conceptos base (etiquetas). */
 const INDIVIDUAL_BASE = ["Pase filtrado","Duelo ganado","Duelo perdido"]; /* ahora son Conceptos fijos */
 const GROUP_TITLES = {Concepto:"Desglose"};
 const LABEL_TAGS_BASE = [];
+const MIN_DESGLOSE = 0.04; /* por debajo no se muestra, pero suma */
+const ZONA_SALIDA = "Perdidas en zona de salida";
+function sumaDesglose(list){
+  const cnt = new Map(); let total = 0;
+  list.forEach(g=>new Set(g.tags||[]).forEach(t=>{ if(CONCEPT_TAGS.includes(t)) return; cnt.set(t,(cnt.get(t)||0)+1); total++; }));
+  return {total, rows:[...cnt].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"es"))};
+}
+function otrasTxt(n){ return n ? '<div class="dz-o">Otras con menos del 4%: '+n+' (suman en el total)</div>' : ""; }
+const SUM = '<summary aria-label="Ver desglose" title="Ver desglose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>';
+const verTodoBtn = (key,n,todo) => n ? '<button type="button" class="dz-all" data-dz-all="'+esc(key)+'">'+(todo?'Ver menos':'Ver todo · '+n+' más')+'</button>' : "";
+const suma = rows => rows.reduce((a,r)=>a+r[1],0);
+const plAttr = (cat,tipo,tag,con) => 'data-pl-cat="'+esc(cat)+'" data-pl-tipo="'+tipo+'" data-pl-tag="'+esc(tag)+'"'+(con?' data-pl-con="'+esc(con)+'"':'');
+function conceptoDetalle(cat,tipo,t){
+  const list = goalsOf(cat,tipo).filter(g=>(g.tags||[]).includes(t)), s = sumaDesglose(list);
+  const zona = t==="Pérdidas en salida" ? goalsOf(cat,tipo).filter(g=>(g.tags||[]).includes(ZONA_SALIDA)&&!g.tags.includes(t)).length : 0;
+  const zHtml = zona ? '<button type="button" class="dz-z" '+plAttr(cat,tipo,ZONA_SALIDA)+'>Aparte: <b>'+zona+'</b> en zona de salida (ej.: reinicio de juego). No suma acá.</button>' : "";
+  if(!s.rows.length) return zona ? '<details class="dz">'+SUM+zHtml+'</details>' : "";
+  const ok = s.rows.filter(r=>r[1]/list.length>=MIN_DESGLOSE), no = s.rows.filter(r=>r[1]/list.length<MIN_DESGLOSE);
+  const key = cat+"|"+tipo+"|"+t, todo = ui.dzAll.has(key), ver = todo ? s.rows : ok;
+  const tono = i => Math.max(.22, 1-i*.13);
+  const li = (r,i) => '<button type="button" class="dz-r" style="--i:'+i+';--o:'+tono(i)+'" '+plAttr(cat,tipo,r[0],t)+'><i class="dz-d"></i><span class="dz-l">'+esc(r[0])+'</span><b>'+r[1]+'</b><span class="dz-t"><i style="width:'+Math.max(3,r[1]/list.length*100)+'%"></i></span></button>';
+  let ac = 0; const P = 2*Math.PI*42;
+  const arcos = ver.concat(!todo&&no.length?[["",suma(no)]]:[]).map((r,i)=>{ const l = r[1]/s.total*P, a = '<circle class="dz-a" style="--i:'+i+';--o:'+(r[0]?tono(i):.14)+';--l:'+l+';--p:'+P+'" cx="50" cy="50" r="42" stroke-dasharray="'+Math.max(0,l-1.5)+' '+P+'" stroke-dashoffset="'+(-ac)+'"/>'; ac += l; return a; }).join("");
+  const dona = '<svg class="dz-dona" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-90 50 50)">'+arcos+'</g><text x="50" y="59" text-anchor="middle">'+s.total+'</text></svg>';
+  return '<details class="dz'+(ui.dzJust===key?' just':'')+'" data-dz="'+esc(key)+'"'+(ui.dzOpen.has(key)?' open':'')+'>'+SUM+'<div class="dz-in">'+dona+'<div class="dz-rows">'+ver.map(li).join("")+verTodoBtn(key,no.length,todo)+'</div></div>'+zHtml+'</details>';
+}
+/* ---- playlist de goles ---- */
+const ytOf = u => { const m = /(?:[?&]v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/.exec(u||""); return m ? m[1] : ""; };
+function abrirPlaylist(cat,tipo,tag,con){
+  const L = goalsOf(cat,tipo).filter(g=>(g.tags||[]).includes(tag)&&(!con||g.tags.includes(con)))
+    .sort((a,b)=>String(b.fecha||"").localeCompare(String(a.fecha||""))||cmpCrono(a,b));
+  const ids = [...new Set(L.map(g=>ytOf(g.video)).filter(Boolean))], partes = [];
+  for(let i=0;i<ids.length;i+=50) partes.push(ids.slice(i,i+50)); /* YouTube admite hasta 50 por lista */
+  const d = document.createElement("dialog"); d.className = "pl"; d.setAttribute("aria-label","Playlist de "+tag);
+  d.innerHTML = '<div class="pl-h"><div><b>'+esc(tag)+'</b><small>'+(con?esc(con)+' · ':'')+(cat==="ALL"?"Todas las categorías":esc(catLabel(cat)))+' · '+L.length+(L.length===1?" gol ":" goles ")+(tipo==="M"?"a favor":"en contra")+'</small></div><button type="button" class="pl-x" aria-label="Cerrar">✕</button></div>'
+    +'<div class="pl-p">'+partes.map((p,i)=>'<a target="_blank" rel="noopener" href="https://www.youtube.com/watch_videos?video_ids='+p.join(",")+'">▶ Reproducir todos'+(partes.length>1?' · parte '+(i+1):'')+'</a>').join("")+'<button type="button" class="pl-ver">Ver en los partidos</button></div>'
+    +'<div class="pl-l">'+L.map((g,gi)=>{ const id = ytOf(g.video);
+      return '<a class="pl-i" style="--i:'+Math.min(gi,14)+'" target="_blank" rel="noopener"'+(/^https?:/i.test(g.video||"")?' href="'+esc(g.video)+'"':'')+'>'+(id?'<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg">':'<span class="pl-n">sin video</span>')
+        +'<span><b>'+esc(g.cat)+' vs '+esc(g.rival||"s/d")+'</b><small>'+(g.numero?esc(g.numero)+'° gol · ':'')+esc(fmtFecha(g.fecha))+'</small><span class="pl-t">'+sortedTags(g).map(t=>'<em'+(t===tag||t===con?' class="on"':'')+'>'+esc(t)+'</em>').join("")+'</span></span></a>'; }).join("")+'</div>';
+  document.body.appendChild(d);
+  d.addEventListener("close",()=>d.remove());
+  const cerrar = luego => { if(d.classList.contains("out")) return; d.classList.add("out"); setTimeout(()=>{ d.close(); if(luego) luego(); }, MOV.matches?220:0); };
+  d.addEventListener("cancel",e=>{ e.preventDefault(); cerrar(); });
+  d.querySelector(".pl-ver").onclick = ()=>cerrar(()=>{
+    ui.fTipo = tipo; ui.fTag = tag; ui.fCon = con ? {tag,con} : null; ui.fRev = null; render();
+    const s = document.querySelector(".filtrados"); if(s) s.scrollIntoView({block:"start",behavior:MOV.matches?"smooth":"auto"});
+  });
+  d.addEventListener("click",e=>{ if(e.target===d||e.target.closest(".pl-x")) cerrar(); });
+  d.showModal();
+}
+document.addEventListener("toggle",e=>{ const k = e.target.dataset && e.target.dataset.dz; if(k) ui.dzOpen[e.target.open?"add":"delete"](k); },true);
+document.addEventListener("click",e=>{
+  const b = e.target.closest("[data-pl-tag]"); if(!b) return;
+  const {plCat,plTipo,plTag,plCon} = b.dataset;
+  abrirPlaylist(plCat,plTipo,plTag,plCon);
+});
+const MOV = matchMedia("(prefers-reduced-motion: no-preference)");
+function contar(el){
+  const fin = +el.textContent; if(!MOV.matches || !(fin>0) || el.dataset.cnt) return; el.dataset.cnt = 1;
+  const t0 = performance.now(), d = 700;
+  (function f(t){ const k = Math.min(1,Math.max(0,(t-t0)/d)); el.textContent = Math.round(fin*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f); else el.textContent = fin; })(t0);
+}
+let ioMov = null, claveMov = "";
+function animarVista(){
+  const app = $("#app"), k = ui.view+"|"+ui.fTipo, nueva = k!==claveMov; claveMov = k;
+  if(ioMov) ioMov.disconnect();
+  app.classList.remove("mov");
+  if(!nueva || !MOV.matches || !window.IntersectionObserver) return;
+  app.classList.add("mov");
+  ioMov = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; ioMov.unobserve(e.target); e.target.classList.add("in"); e.target.querySelectorAll(".drow-n,.score-num,.dh-n").forEach(contar); }),{threshold:.1});
+  app.querySelectorAll(".drow,.score,.dash-head").forEach(x=>ioMov.observe(x));
+}
+document.addEventListener("click",e=>{
+  const s = e.target.closest(".dz summary"); if(s){ const d = s.parentElement; d.classList.add("just"); return; }
+  const b = e.target.closest("[data-dz-all]"); if(!b) return;
+  const k = b.dataset.dzAll; ui.dzAll[ui.dzAll.has(k)?"delete":"add"](k); ui.dzJust = k; render(); ui.dzJust = null;
+});
+function marcar(e,on){ const r = e.target.closest && e.target.closest(".dz-r"); if(!r) return; const a = r.closest(".dz").querySelectorAll(".dz-a")[[...r.parentElement.querySelectorAll(".dz-r")].indexOf(r)]; if(a) a.classList.toggle("on",on); }
+["pointerover","focusin"].forEach(n=>document.addEventListener(n,e=>marcar(e,true)));
+["pointerout","focusout"].forEach(n=>document.addEventListener(n,e=>marcar(e,false)));
+const conOk = it => !ui.fCon || ui.fCon.tag!==ui.fTag || (it.tags||[]).includes(ui.fCon.con);
+function filtroTxt(){ return ui.fTag && ui.fTag!=="__none__" ? '<div class="fl-on"><span>Filtrando: <b>'+esc(ui.fTag)+'</b>'+(ui.fCon&&ui.fCon.tag===ui.fTag?' dentro de <b>'+esc(ui.fCon.con)+'</b>':'')+'</span><button type="button" class="btn" data-act="quitarf">Quitar filtro</button></div>' : ""; }
+function golesFiltradosTotales(){
+  if(!ui.fTag) return "";
+  const ok = x => x.tipo===ui.fTipo && (x.tags||[]).includes(ui.fTag) && conOk(x);
+  const n = state.goals.filter(ok).length;
+  return '<section class="filtrados"><div class="sec-t"><h2>Goles · '+n+'</h2><div class="rule"></div></div>'+filtroTxt()
+    +(n?CATS.map(c=>{ const L = buildGroups(c.id).filter(g=>g.goals.some(ok)); return L.length ? '<h3 class="fl-c">'+esc(c.label)+'</h3><div class="matchlist fl-tot">'+L.map(g=>matchCard(g,true)).join("")+'</div>' : ""; }).join(""):'<div class="empty">No hay goles con este filtro.</div>')+'</section>';
+}
 const TAG_GROUPS = ["Concepto"];
 const DEFAULT_TAG_GROUPS = {};
 const REMOVED_TAGS = ["Errores defensivos","Error de posicionamiento","No pasar línea de la pelota"];
@@ -666,7 +803,7 @@ const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","set","oct","nov"
 
 /* ============ estado ============ */
 const state = { goals: [], matches: [], extraTags: [], tagGroups: {}, matchOrder: {}, attach: {} };
-const ui = { admin:false, revOpen:null, fRev:null, view:"TOT", fTipo:"M", fTag:null, editing:null, formTags:[], formTipo:null, dirty:false, expandedKeys:new Set() };
+const ui = { admin:false, revOpen:null, fRev:null, view:"TOT", fTipo:"M", fTag:null, editing:null, formTags:[], formTipo:null, dirty:false, expandedKeys:new Set(), dzOpen:new Set(), dzAll:new Set(), dzJust:null, fCon:null };
 function applyTheme(t){
   document.documentElement.setAttribute("data-theme", t);
   const b = document.getElementById("btnTheme"); if(b) b.textContent = t==="light" ? "☾" : "☀";
@@ -1083,13 +1220,18 @@ function scoreboard(scopeCat){
 
 function sgCount(scopeCat,tipo){ return state.matches.filter(m=>(scopeCat==null||scopeCat==="ALL"||m.cat===scopeCat) && m.tipo===tipo && m.sg).length; }
 /* Dashboard de barras horizontales: muestra solo el lado activo (ui.fTipo), el que se eligió arriba de la página. */
-function mirrorChart(scopeCat, clickable, tagList, withSG){
+function mirrorChart(scopeCat, clickable, tagList, withSG, desg){
   const tipo = ui.fTipo==="R" ? "R" : "M";
   const cnt = tagCounts(goalsOf(scopeCat,tipo));
   const tot = goalsOf(scopeCat,tipo).length;
-  const rows = (tagList||catalog()).map(t=>({t, n:cnt.get(t)||0})).filter(x=>x.n>0);
+  let rows = (tagList||catalog()).map(t=>({t, n:cnt.get(t)||0})).filter(x=>x.n>0);
+  let pie = "", tDesg = rows.reduce((a,x)=>a+x.n,0);
+  if(desg && rows.length){ const key = "G"+scopeCat+tipo, todo = ui.dzAll.has(key), no = rows.filter(x=>x.n/tot<MIN_DESGLOSE);
+    if(!todo) rows = rows.filter(x=>x.n/tot>=MIN_DESGLOSE);
+    pie = (todo?'<div class="dz-tot"><span>Total del desglose</span><b>'+tDesg+'</b></div>':'')+verTodoBtn(key,no.length,todo); }
   rows.sort((a,b)=> b.n-a.n || a.t.localeCompare(b.t,"es"));
   const word = tipo==="M" ? "a favor" : "en contra";
+  if(!rows.length && !withSG && pie) return `<div class="dash ${tipo}">${pie}</div>`;
   if(!rows.length && !withSG) return `<div class="mempty">Todavía no hay goles ${word} con estas etiquetas.</div>`;
   const max = Math.max(1, ...rows.map(x=>x.n));
   let head = "";
@@ -1101,13 +1243,13 @@ function mirrorChart(scopeCat, clickable, tagList, withSG){
     const w = Math.max(4, x.n/max*100);
     const pct = tot ? Math.round(x.n*100/tot) : 0;
     const title = `${x.n} ${x.n===1?"gol":"goles"} ${word} · ${pct}% — ${x.t}`;
-    const isBtn = !!clickable;
-    const attrs = isBtn ? `type="button" data-act="jump" data-tipo="${tipo}" data-tag="${esc(x.t)}"` : "";
+    const isBtn = true;
+    const attrs = isBtn ? `type="button" ${plAttr(scopeCat,tipo,x.t)}` : "";
     const el = isBtn ? "button" : "div";
-    return `<${el} class="drow ${tipo}${i===0?" top":""}" ${attrs} title="${esc(title)}">
+    return `${withSG?`<div class="dz-g ${tipo}">`:""}<${el} class="drow ${tipo}${i===0?" top":""}" ${attrs} title="${esc(title)}">
       <span class="drow-top"><span class="drow-label">${esc(x.t)}</span><span class="drow-n">${x.n}</span><span class="drow-pct">${pct}%</span></span>
       <span class="drow-track"><span class="drow-bar" style="width:${w}%"></span></span>
-    </${el}>`;
+    </${el}>${withSG?conceptoDetalle(scopeCat,tipo,x.t)+'</div>':""}`;
   }).join("");
   let sgHtml = "";
   if(withSG){
@@ -1116,7 +1258,7 @@ function mirrorChart(scopeCat, clickable, tagList, withSG){
       <span class="drow-top"><span class="drow-label">${tipo==="M"?"Partidos sin marcar":"Partidos sin recibir"}</span><span class="drow-n">${n}</span><span class="drow-pct">part.</span></span>
     </div>`;
   }
-  return `<div class="dash ${tipo}">${head}<div class="drows">${rowHtml}${sgHtml}</div></div>`;
+  return `<div class="dash ${tipo}">${head}<div class="drows">${rowHtml}${sgHtml}</div>${pie}</div>`;
 }
 
 
@@ -1232,7 +1374,7 @@ function goalLine(g, hl){
   const adm = ui.admin;
   const tags = (g.tags&&g.tags.length)
     ? sortedTags(g).map(t=>{ const r = adm ? revOf(g,t) : null;
-        return `<button class="tagchip ${ui.fTag===t?"on":""} ${r&&r.c?"rv-"+r.c:""}" data-act="ftag" data-tag="${esc(t)}" title="Ver goles con esta etiqueta${r&&r.c?" · "+RV[r.c].n:""}">${r&&r.c?`<i class="rv-dot ${r.c}"></i>`:""}${esc(t)}</button>`; }).join("")
+        return `<button class="tagchip ${ui.fTag===t||(ui.fCon&&ui.fCon.tag===ui.fTag&&ui.fCon.con===t)?"on":""} ${r&&r.c?"rv-"+r.c:""}" data-act="ftag" data-tag="${esc(t)}" title="Ver goles con esta etiqueta${r&&r.c?" · "+RV[r.c].n:""}">${r&&r.c?`<i class="rv-dot ${r.c}"></i>`:""}${esc(t)}</button>`; }).join("")
     : `<span class="tagchip none">sin etiquetas</span>`;
   const notes = adm ? sortedTags(g).map(t=>{ const r = revOf(g,t); return (r&&r.n) ? `<div class="rv-note ${r.c||"N"}"><b>${esc(t)}</b><span>${esc(r.n)}</span></div>` : ""; }).join("") : "";
   const isOpen = adm && ui.revOpen===g.id;
@@ -1254,10 +1396,10 @@ function matchCard(g, forceOpen){
   const open = forceOpen || ui.expandedKeys.has(g.key);
   const scope = ui.fTipo; // ALL | M | R
   const showM = scope!=="R", showR = scope!=="M";
-  const matchTag = it => ui.fTag==="__none__" ? !(it.tags&&it.tags.length) : (ui.fTag ? (it.tags||[]).includes(ui.fTag) : false);
+  const matchTag = it => ui.fTag==="__none__" ? !(it.tags&&it.tags.length) : (ui.fTag ? (it.tags||[]).includes(ui.fTag) && conOk(it) : false);
 
-  const mLines = showM ? g.goals.filter(x=>x.tipo==="M").map(x=>goalLine(x, matchTag(x))).join("") : "";
-  const rLines = showR ? g.goals.filter(x=>x.tipo==="R").map(x=>goalLine(x, matchTag(x))).join("") : "";
+  const mLines = showM ? g.goals.filter(x=>x.tipo==="M"&&(!ui.fTag||matchTag(x))).map(x=>goalLine(x, matchTag(x))).join("") : "";
+  const rLines = showR ? g.goals.filter(x=>x.tipo==="R"&&(!ui.fTag||matchTag(x))).map(x=>goalLine(x, matchTag(x))).join("") : "";
   const mMatch = g.matches.find(x=>x.tipo==="M"), rMatch = g.matches.find(x=>x.tipo==="R");
   const mNG = !!(mMatch && mMatch.estado==="no grabado"), rNG = !!(rMatch && rMatch.estado==="no grabado");
   const mNote = !showM ? "" : mNG ? `<div class="gl-note ng"><span>⚠ Goles marcados: no se grabaron, sin registro del partido</span></div>`
@@ -1310,8 +1452,8 @@ function desgloseSection(scopeCat, clickable){
   return `
   <section>
     <div class="sec-t"><h2>Desglose</h2><div class="rule"></div></div>
-    ${tags.length ? mirrorChart(scopeCat, clickable, tags) : `<div class="mempty">Todavía no hay etiquetas fuera de los conceptos de juego.</div>`}
-    <p class="hint">Etiquetas propias que no son conceptos de juego.${clickable?" Tocá una para filtrar los partidos.":""}</p>
+    ${tags.length ? mirrorChart(scopeCat, clickable, tags, false, true) : `<div class="mempty">Todavía no hay etiquetas fuera de los conceptos de juego.</div>`}
+    <p class="hint">Etiquetas propias que no son conceptos de juego. Tocá una para ver la playlist.</p>
   </section>`;
 }
 function conceptosSection(scopeCat, clickable){
@@ -1319,13 +1461,14 @@ function conceptosSection(scopeCat, clickable){
   <section>
     <div class="sec-t"><h2>Conceptos</h2><div class="rule"></div></div>
     ${mirrorChart(scopeCat, clickable, conceptCatalog(), true)}
-    <p class="hint">${clickable?"Tocá un concepto para filtrar los partidos.":"Suma de las cinco categorías. Elegí una categoría arriba para ver su detalle."}</p>
+    <p class="hint">Tocá un concepto para ver sus goles. Tocá la flecha para abrir su desglose.</p>
   </section>`;
 }
 function renderTotales(){
   return `
   <section>${scoreboard("ALL")}</section>
   ${conceptosSection("ALL", false)}
+  ${golesFiltradosTotales()}
   ${desgloseSection("ALL", false)}`;
 }
 
@@ -1342,7 +1485,7 @@ function renderCategoria(cat){
   }
   if(ui.fTag){
     const inScope = it => ui.fTipo==="ALL" || it.tipo===ui.fTipo;
-    const tagMatch = it => ui.fTag==="__none__" ? !(it.tags&&it.tags.length) : (it.tags||[]).includes(ui.fTag);
+    const tagMatch = it => ui.fTag==="__none__" ? !(it.tags&&it.tags.length) : (it.tags||[]).includes(ui.fTag) && conOk(it);
     groups = groups.filter(g => g.goals.some(x=>inScope(x)&&tagMatch(x)));
     groups.forEach(g=>forceOpenKeys.add(g.key));
   }
@@ -1354,7 +1497,7 @@ function renderCategoria(cat){
     .map(t=>({t, n: counts.get(t)||0}))
     .filter(x=>x.n || ui.fTag===x.t)
     .sort((a,b)=> b.n-a.n || a.t.localeCompare(b.t,"es"))
-    .map(x=>`<button class="chip ${ui.fTag===x.t?"on":""}" data-act="ftag" data-tag="${esc(x.t)}">${esc(x.t)}<span class="n">${x.n}</span></button>`)
+    .map(x=>`<button class="chip ${ui.fTag===x.t&&!ui.fCon?"on":""}" data-act="ftag" data-tag="${esc(x.t)}">${esc(x.t)}<span class="n">${x.n}</span></button>`)
     .join("") + (sinTag?`<button class="chip ${ui.fTag==="__none__"?"on":""}" data-act="ftag" data-tag="__none__">Sin etiquetas<span class="n">${sinTag}</span></button>`:"");
 
   const rvCnt = {G:0,Y:0,R:0};
@@ -1368,8 +1511,9 @@ function renderCategoria(cat){
   </section>
   <section>${scoreboard(cat)}</section>
   ${conceptosSection(cat, true)}
-  <section>
-    <div class="sec-t"><h2>Partidos · ${groups.length}</h2><div class="rule"></div></div>
+  <section class="filtrados">
+    <div class="sec-t"><h2>${ui.fTag&&ui.fTag!=="__none__"?`Goles · ${groups.reduce((a,g)=>a+g.goals.filter(x=>x.tipo===ui.fTipo&&(x.tags||[]).includes(ui.fTag)&&conOk(x)).length,0)}`:`Partidos · ${groups.length}`}</h2><div class="rule"></div></div>
+    ${filtroTxt()}
     ${rvBar}
     <div class="filters">
       <div class="chipsbar">
@@ -1404,6 +1548,7 @@ function render(){
   document.body.setAttribute("data-mode", ui.fTipo);
   renderTabs(); renderModebar();
   $("#app").innerHTML = ui.view==="TOT" ? renderTotales() : renderCategoria(ui.view);
+  animarVista();
   const n = state.goals.length;
   $("#pieInfo").textContent = `${n} goles y ${state.matches.length} partidos sin goles · base: planilla Goles R y M 2026 (S14–S19)`;
 }
@@ -1776,7 +1921,7 @@ $("#modebar").addEventListener("click", e => {
 });
 $("#tabs").addEventListener("click", e => {
   const b = e.target.closest("[data-view]"); if(!b) return;
-  ui.view = b.dataset.view; ui.fTag=null;
+  ui.view = b.dataset.view; ui.fTag=null; ui.fCon=null;
   render(); window.scrollTo({top:0});
 });
 
@@ -1794,7 +1939,7 @@ $("#app").addEventListener("click", e => {
     ui.fTipo=b.dataset.tipo; ui.fTag=b.dataset.tag; render();
   }
   else if(act==="ftipo"){ ui.fTipo=b.dataset.tipo; render(); }
-  else if(act==="ftag"){ ui.fTag = (ui.fTag===b.dataset.tag) ? null : b.dataset.tag; render(); }
+  else if(act==="ftag"){ const dentro = !!ui.fCon; ui.fCon=null; ui.fTag = (ui.fTag===b.dataset.tag && !dentro) ? null : b.dataset.tag; render(); }
   else if(act==="togglecard"){
     const k = b.dataset.key;
     if(ui.expandedKeys.has(k)) ui.expandedKeys.delete(k); else ui.expandedKeys.add(k);
@@ -1820,7 +1965,8 @@ $("#app").addEventListener("click", e => {
     const open = wrap.classList.toggle("open");
     b.setAttribute("aria-expanded", open ? "true" : "false");
   }
-  else if(act==="clearf"){ ui.fTipo="M"; ui.fTag=null; render(); }
+  else if(act==="quitarf"){ ui.fTag=null; ui.fCon=null; render(); }
+  else if(act==="clearf"){ ui.fCon=null; ui.fTipo="M"; ui.fTag=null; render(); }
   else if(act==="revopen"){ ui.revOpen = (ui.revOpen===b.dataset.id) ? null : b.dataset.id; render(); }
   else if(act==="revclose"){ ui.revOpen = null; render(); }
   else if(act==="revset"){
