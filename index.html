@@ -522,6 +522,11 @@ dialog.sgd{margin:auto;width:min(420px,calc(100vw - 24px));border:1px solid var(
 .sg-op{display:flex;flex-wrap:wrap;gap:6px}.sg-op label{flex:1 1 30%}.sg-op input{position:absolute;opacity:0}.sg-op span{display:block;text-align:center;padding:10px 6px;border:1px solid var(--cal-fuerte);border-radius:10px;font-size:14px;cursor:pointer}.sg-op input:checked+span{background:var(--oro);color:#241a03;border-color:var(--oro);font-weight:700}.sg-op input:focus-visible+span{outline:2px solid var(--tiza);outline-offset:2px}
 .sg-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sgd .modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 @media (prefers-reduced-motion:no-preference){dialog.sgd[open]{animation:mvPop .25s cubic-bezier(.2,.9,.3,1.1) both}}
+.score-ng{display:inline-block;margin-top:5px;font-family:var(--cond);font-weight:700;font-size:11px;letter-spacing:.06em;color:var(--amarillo);border:1px solid color-mix(in srgb,var(--amarillo) 45%,transparent);border-radius:999px;padding:2px 8px}
+.mc-score .ngn{color:var(--amarillo)}
+.ng-l{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;color:var(--amarillo)}
+.ng-in{width:64px;font:700 18px var(--cond);text-align:center;color:var(--amarillo);background:var(--campo);border:1px solid var(--amarillo);border-radius:10px;padding:6px 4px}
+.ng-in:focus{outline:2px solid var(--amarillo);outline-offset:1px}
 </style>
 <style id="intro-css">
 #introGate{position:fixed;inset:0;z-index:10000;background:#050b06;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .7s}
@@ -1110,7 +1115,7 @@ function mergeDocs(L, R){
   (L.goals||[]).forEach(g=>{ const r = gm.get(g.id); if(!r || (g._u||0) >= (r._u||0)) gm.set(g.id,g); });
   const goals = [...gm.values()].filter(g=> !(tomb[g.id] && tomb[g.id] > (g._u||0)));
   const lv = L.seedV||0, rv = R.seedV||0;
-  const mm = new Map(); (lv>rv ? (L.matches||[]) : rv>lv ? (R.matches||[]) : (R.matches||[]).concat(L.matches||[])).forEach(m=>mm.set(m.id,m));
+  const mm = new Map(); (lv>rv ? (L.matches||[]) : rv>lv ? (R.matches||[]) : (R.matches||[]).concat(L.matches||[])).forEach(m=>{ const o = mm.get(m.id); if(!o || (m._u||0) >= (o._u||0)) mm.set(m.id,m); });
   const matches = [...mm.values()].filter(m=>!tomb["m:"+m.id]);
   const extraTags = [...new Set((R.extraTags||[]).concat(L.extraTags||[]))].filter(t=>!tomb["t:"+t]);
   const tagGroups = {...(R.tagGroups||{}), ...(L.tagGroups||{})};
@@ -1234,7 +1239,8 @@ function rivalesConocidos(){
 
 /* ============ componentes ============ */
 function scoreboard(scopeCat){
-  const m = goalsOf(scopeCat,"M").length, r = goalsOf(scopeCat,"R").length, d = m-r;
+  const nm = ngGoles(scopeCat,"M"), nr = ngGoles(scopeCat,"R"), m = goalsOf(scopeCat,"M").length+nm, r = goalsOf(scopeCat,"R").length+nr, d = m-r;
+  const ngL = n => n ? `<div class="score-ng" title="Goles de partidos que no se grabaron, ya sumados">${n} sin grabar</div>` : "";
   const cls = d>0?"pos":(d<0?"neg":"cero");
   const sig = d>0?"+"+d:(""+d);
   return `
@@ -1245,13 +1251,27 @@ function scoreboard(scopeCat){
       <circle cx="50" cy="30" r=".9" fill="rgba(235,244,233,.14)"/>
     </svg>
     <div class="score-grid">
-      <div class="score-side m ${ui.fTipo!=="R"?"act":""}" data-act="ftipo" data-tipo="M"><div class="score-num">${m}</div><div class="score-lbl">Marcados</div></div>
+      <div class="score-side m ${ui.fTipo!=="R"?"act":""}" data-act="ftipo" data-tipo="M"><div class="score-num">${m}</div><div class="score-lbl">Marcados</div>${ngL(nm)}</div>
       <div class="score-dif"><span class="dif-chip ${cls}">${sig}</span><div class="dif-lbl">Diferencia</div></div>
-      <div class="score-side r ${ui.fTipo==="R"?"act":""}" data-act="ftipo" data-tipo="R"><div class="score-num">${r}</div><div class="score-lbl">Recibidos</div></div>
+      <div class="score-side r ${ui.fTipo==="R"?"act":""}" data-act="ftipo" data-tipo="R"><div class="score-num">${r}</div><div class="score-lbl">Recibidos</div>${ngL(nr)}</div>
     </div>
   </div>`;
 }
 
+const esNG = m => m.estado==="no grabado";
+const ngNum = m => (m && typeof m.goles==="number") ? m.goles : null;
+function ngGoles(scopeCat,tipo){ return state.matches.filter(m=>(scopeCat==null||scopeCat==="ALL"||m.cat===scopeCat) && m.tipo===tipo && esNG(m)).reduce((a,m)=>a+(ngNum(m)||0),0); }
+function ngNota(m, txt){
+  const v = ngNum(m);
+  return '<div class="gl-note ng"><label class="ng-l"><span>No se grabó · '+txt+'</span><input class="ng-in" type="number" inputmode="numeric" min="0" max="30" placeholder="?" aria-label="'+txt+' (no grabado)" data-ng="'+esc(m.id)+'" value="'+(v==null?"":v)+'"></label></div>';
+}
+document.addEventListener("change",e=>{
+  const i = e.target.closest && e.target.closest(".ng-in"); if(!i) return;
+  const m = state.matches.find(x=>x.id===i.dataset.ng); if(!m) return;
+  const v = i.value.trim()==="" ? null : Math.max(0, Math.min(30, parseInt(i.value,10)||0));
+  if(v==null) delete m.goles; else m.goles = v;
+  m._u = Date.now(); sync.dirty = true; save(); render(); toast("Guardado");
+});
 function sgCount(scopeCat,tipo){ return state.matches.filter(m=>(scopeCat==null||scopeCat==="ALL"||m.cat===scopeCat) && m.tipo===tipo && m.sg).length; }
 /* Dashboard de barras horizontales: muestra solo el lado activo (ui.fTipo), el que se eligió arriba de la página. */
 function mirrorChart(scopeCat, clickable, tagList, withSG, desg){
@@ -1436,15 +1456,15 @@ function matchCard(g, forceOpen){
   const rLines = showR ? g.goals.filter(x=>x.tipo==="R"&&(!ui.fTag||matchTag(x))).map(x=>goalLine(x, matchTag(x))).join("") : "";
   const mMatch = g.matches.find(x=>x.tipo==="M"), rMatch = g.matches.find(x=>x.tipo==="R");
   const mNG = !!(mMatch && mMatch.estado==="no grabado"), rNG = !!(rMatch && rMatch.estado==="no grabado");
-  const mNote = !showM ? "" : mNG ? `<div class="gl-note ng"><span>⚠ Goles marcados: no se grabaron, sin registro del partido</span></div>`
+  const mNote = !showM ? "" : mNG ? `${ngNota(mMatch,"goles marcados")}`
     : (g.hasM && g.m===0) ? `<div class="gl-note"><span>No marcó en este partido</span></div>` : "";
-  const rNote = !showR ? "" : rNG ? `<div class="gl-note ng"><span>⚠ Goles recibidos: no se grabaron, sin registro del partido</span></div>`
+  const rNote = !showR ? "" : rNG ? `${ngNota(rMatch,"goles recibidos")}`
     : (g.hasR && g.r===0) ? `<div class="gl-note"><span>No recibió goles · valla en cero</span></div>` : "";
-  const sc = (has,n,ng,cls)=> ng ? `<span class="unk" title="no grabado">?</span>` : `<span class="${has?cls:"unk"}">${has?n:"—"}</span>`;
+  const sc = (has,n,ng,cls,mt)=> ng ? (ngNum(mt)!=null ? `<span class="ngn" title="no grabado">${ngNum(mt)}</span>` : `<span class="unk" title="no grabado">?</span>`) : `<span class="${has?cls:"unk"}">${has?n:"—"}</span>`;
 
   const scoreHtml = (g.goals.length>0)
     ? `<span class="mc-score"><span class="sm">${g.m}</span><span class="sep">–</span><span class="sr">${g.r}</span></span>`
-    : `<span class="mc-score">${sc(g.hasM,g.m,mNG,"sm")}<span class="sep">–</span>${sc(g.hasR,g.r,rNG,"sr")}</span>`;
+    : `<span class="mc-score">${sc(g.hasM,g.m,mNG,"sm",mMatch)}<span class="sep">–</span>${sc(g.hasR,g.r,rNG,"sr",rMatch)}</span>`;
   let rvDots = "";
   if(ui.admin){
     const cnt = {G:0,Y:0,R:0};
@@ -1474,7 +1494,7 @@ function matchCard(g, forceOpen){
           <span class="att-size">${fmtKB(f.size||0)}</span>
           <button type="button" class="iconb" data-act="delatt" data-key="${esc(g.key)}" data-id="${esc(f.id)}" title="Quitar archivo" aria-label="Quitar archivo">✕</button>
         </div>`).join("")}
-        ${g.goals.length===0?`<button type="button" class="btn sg-del" data-act="sgdel" data-key="${esc(g.key)}">Quitar partido</button>`:""}<button type="button" class="btn att-add" data-act="addatt" data-key="${esc(g.key)}">+ Adjuntar HTML</button>
+        ${g.goals.length===0&&!g.matches.some(esNG)?`<button type="button" class="btn sg-del" data-act="sgdel" data-key="${esc(g.key)}">Quitar partido</button>`:""}<button type="button" class="btn att-add" data-act="addatt" data-key="${esc(g.key)}">+ Adjuntar HTML</button>
       </div>
     </div></div>
   </div>`;
