@@ -530,6 +530,12 @@ dialog.sgd{margin:auto;width:min(420px,calc(100vw - 24px));border:1px solid var(
 .dh-sg{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:4px;padding-left:12px;border-left:1px solid var(--cal)}
 .dh-sg .dh-n{color:var(--tiza)!important}
 .dh-sg span{font-family:var(--cond);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tiza2);max-width:9em}
+.score-am{font-family:var(--cond);font-weight:600;font-size:12px;color:var(--tiza3);margin-top:3px;font-variant-numeric:tabular-nums}
+.am-sw{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin:0 auto 10px;padding:5px 12px 5px 6px;border:1px solid var(--cal-fuerte);border-radius:999px;background:var(--campo);color:var(--tiza2);font:600 11px var(--cond);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.am-k{width:30px;height:16px;border-radius:999px;background:var(--cal-fuerte);position:relative;transition:background .25s}
+.am-k i{position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--tiza2);transition:transform .25s cubic-bezier(.3,1.4,.6,1),background .25s}
+.am-sw.on{color:var(--tiza);border-color:var(--oro)} .am-sw.on .am-k{background:var(--oro)} .am-sw.on .am-k i{transform:translateX(14px);background:#241a03}
+@media (prefers-reduced-motion:reduce){.am-k,.am-k i{transition:none}}
 </style>
 <style id="intro-css">
 #introGate{position:fixed;inset:0;z-index:10000;background:#050b06;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .7s}
@@ -711,7 +717,7 @@ const catLabel = id => (CATS.find(c=>c.id===id)||{label:id}).label;
 const CONCEPT_TAGS = [
   "Juego aéreo frontal","Juego aéreo lateral","Juego aéreo","Gol de salida",
   "Pelota quieta","Remate media distancia",
-  "Contragolpe","Penal","Pérdidas en salida","Pressing alto y transición inmediata",
+  "Contragolpe","Penal","Pérdidas en salida",
   "ZF ataque vertical","Juego en profundidad","Pase filtrado","Duelo ganado","Duelo perdido"
 ];
 /* Conceptos base (etiquetas). */
@@ -826,7 +832,7 @@ function abrirPartidoSG(){
   };
   d.showModal(); setTimeout(()=>d.querySelector("#sgRival").focus(),40);
 }
-const conOk = it => !ui.fCon || ui.fCon.tag!==ui.fTag || (it.tags||[]).includes(ui.fCon.con);
+const conOk = it => (amistOn || !it.tags || !esAmist(it)) && (!ui.fCon || ui.fCon.tag!==ui.fTag || (it.tags||[]).includes(ui.fCon.con));
 function filtroTxt(){ return ui.fTag && ui.fTag!=="__none__" ? '<div class="fl-on"><span>Filtrando: <b>'+esc(ui.fTag)+'</b>'+(ui.fCon&&ui.fCon.tag===ui.fTag?' dentro de <b>'+esc(ui.fCon.con)+'</b>':'')+'</span><button type="button" class="btn" data-act="quitarf">Quitar filtro</button></div>' : ""; }
 function golesFiltradosTotales(){
   if(!ui.fTag) return "";
@@ -1227,8 +1233,14 @@ function labelsByGroup(){
   all.forEach(t=> out[groupOf(t)].push(t));
   return out;
 }
+let amistOn = false; try{ amistOn = localStorage.getItem("gc-amist")==="1"; }catch(e){}
+const amKey = x => x.cat+"|"+String(x.rival||"").toLowerCase()+"|"+(x.fecha||("o"+x.orden));
+function amistKeys(){ const s = new Set(); state.goals.concat(state.matches).forEach(x=>{ if(x.fase==="Amistoso") s.add(amKey(x)); }); return s; }
+function esAmist(x, ks){ return x.fase==="Amistoso" || (ks||amistKeys()).has(amKey(x)); }
+function amistGoles(cat, tipo){ const ks = amistKeys(); return state.goals.filter(g => (cat==null||cat==="ALL"||g.cat===cat) && g.tipo===tipo && esAmist(g,ks)).length; }
 function goalsOf(cat, tipo){
-  return state.goals.filter(g => (cat==null||cat==="ALL"||g.cat===cat) && (tipo==null||tipo==="ALL"||g.tipo===tipo));
+  const ks = amistOn ? null : amistKeys();
+  return state.goals.filter(g => (cat==null||cat==="ALL"||g.cat===cat) && (tipo==null||tipo==="ALL"||g.tipo===tipo) && (amistOn || !esAmist(g,ks)));
 }
 function tagCounts(list){
   const m = new Map();
@@ -1243,6 +1255,8 @@ function rivalesConocidos(){
 /* ============ componentes ============ */
 function scoreboard(scopeCat){
   const nm = ngGoles(scopeCat,"M"), nr = ngGoles(scopeCat,"R"), m = goalsOf(scopeCat,"M").length+nm, r = goalsOf(scopeCat,"R").length+nr, d = m-r;
+  const amL = (c,t) => { const n = amistGoles(c,t); return n ? `<div class="score-am">(${amistOn?"incluye ":"+"}${n} amistoso${n>1?"s":""})</div>` : ""; };
+  const amSw = (amistGoles(scopeCat,"M")+amistGoles(scopeCat,"R")) ? `<button type="button" class="am-sw ${amistOn?"on":""}" data-amist aria-pressed="${amistOn}"><span class="am-k"><i></i></span><span>${amistOn?"Con amistosos":"Solo oficiales"}</span></button>` : "";
   const ngL = n => n ? `<div class="score-ng" title="Goles de partidos que no se grabaron, ya sumados">${n} sin grabar</div>` : "";
   const cls = d>0?"pos":(d<0?"neg":"cero");
   const sig = d>0?"+"+d:(""+d);
@@ -1253,10 +1267,10 @@ function scoreboard(scopeCat){
       <circle cx="50" cy="30" r="13" fill="none" stroke="rgba(235,244,233,.10)" stroke-width=".5"/>
       <circle cx="50" cy="30" r=".9" fill="rgba(235,244,233,.14)"/>
     </svg>
-    <div class="score-grid">
-      <div class="score-side m ${ui.fTipo!=="R"?"act":""}" data-act="ftipo" data-tipo="M"><div class="score-num">${m}</div><div class="score-lbl">Marcados</div>${ngL(nm)}</div>
+    ${amSw}<div class="score-grid">
+      <div class="score-side m ${ui.fTipo!=="R"?"act":""}" data-act="ftipo" data-tipo="M"><div class="score-num">${m}</div><div class="score-lbl">Marcados</div>${amL(scopeCat,"M")}${ngL(nm)}</div>
       <div class="score-dif"><span class="dif-chip ${cls}">${sig}</span><div class="dif-lbl">Diferencia</div></div>
-      <div class="score-side r ${ui.fTipo==="R"?"act":""}" data-act="ftipo" data-tipo="R"><div class="score-num">${r}</div><div class="score-lbl">Recibidos</div>${ngL(nr)}</div>
+      <div class="score-side r ${ui.fTipo==="R"?"act":""}" data-act="ftipo" data-tipo="R"><div class="score-num">${r}</div><div class="score-lbl">Recibidos</div>${amL(scopeCat,"R")}${ngL(nr)}</div>
     </div>
   </div>`;
 }
@@ -1275,7 +1289,9 @@ document.addEventListener("change",e=>{
   if(v==null) delete m.goles; else m.goles = v;
   m._u = Date.now(); sync.dirty = true; save(); render(); toast("Guardado");
 });
-function sgCount(scopeCat,tipo){ return state.matches.filter(m=>(scopeCat==null||scopeCat==="ALL"||m.cat===scopeCat) && m.tipo===tipo && (m.sg || (m.estado==="no grabado" && m.goles===0))).length; }
+document.addEventListener("click",e=>{ const b = e.target.closest("[data-amist]"); if(!b) return;
+  amistOn = !amistOn; try{ localStorage.setItem("gc-amist", amistOn?"1":"0"); }catch(er){} render(); });
+function sgCount(scopeCat,tipo){ const ks = amistOn ? null : amistKeys(); return state.matches.filter(m=>(scopeCat==null||scopeCat==="ALL"||m.cat===scopeCat) && m.tipo===tipo && (amistOn || !esAmist(m,ks)) && (m.sg || (m.estado==="no grabado" && m.goles===0))).length; }
 /* Dashboard de barras horizontales: muestra solo el lado activo (ui.fTipo), el que se eligió arriba de la página. */
 function mirrorChart(scopeCat, clickable, tagList, withSG, desg){
   const tipo = ui.fTipo==="R" ? "R" : "M";
