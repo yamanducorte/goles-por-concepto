@@ -536,6 +536,9 @@ dialog.sgd{margin:auto;width:min(420px,calc(100vw - 24px));border:1px solid var(
 .am-k i{position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--tiza2);transition:transform .25s cubic-bezier(.3,1.4,.6,1),background .25s}
 .am-sw.on{color:var(--tiza);border-color:var(--oro)} .am-sw.on .am-k{background:var(--oro)} .am-sw.on .am-k i{transform:translateX(14px);background:#241a03}
 @media (prefers-reduced-motion:reduce){.am-k,.am-k i{transition:none}}
+.gl-who{display:inline-flex;align-items:center;gap:5px;font:600 12px var(--cond);letter-spacing:.03em;color:var(--tiza);padding:3px 9px 3px 7px;border-radius:999px;background:color-mix(in srgb,var(--tiza) 8%,transparent);white-space:nowrap}
+.gl-who::before{content:"⚽";font-size:11px}
+.gl-who b{color:var(--tiza2);font-weight:600} .gl-who i{font-style:normal;color:var(--amarillo);font-size:11px}
 </style>
 <style id="intro-css">
 #introGate{position:fixed;inset:0;z-index:10000;background:#050b06;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .7s}
@@ -717,7 +720,7 @@ const catLabel = id => (CATS.find(c=>c.id===id)||{label:id}).label;
 const CONCEPT_TAGS = [
   "Juego aéreo frontal","Juego aéreo lateral","Juego aéreo","Gol de salida",
   "Pelota quieta","Remate media distancia",
-  "Contragolpe","Penal","Pérdidas en salida",
+  "Contragolpe","Penal",
   "ZF ataque vertical","Juego en profundidad","Pase filtrado","Duelo ganado","Duelo perdido"
 ];
 /* Conceptos base (etiquetas). */
@@ -1455,7 +1458,7 @@ function goalLine(g, hl){
   <div class="gl-row ${hl?"hl":""}">
     <span class="gl-badge ${g.tipo}">${g.tipo}</span>
     <span class="gl-num">${g.numero?esc(g.numero+"°"):"—"}</span>
-    <div class="gl-tags">${tags}</div>
+    <div class="gl-tags">${g.autor?`<span class="gl-who" title="Según la hoja de partido">${esc(g.autor)}${g.min?` <b>${esc(g.min)}'</b>`:""}${g.pen?` <i>penal</i>`:""}</span>`:""}${tags}</div>
     <div class="gl-acts">
       ${adm?`<button class="iconb rvbtn ${isOpen?"on":""}" data-act="revopen" data-id="${esc(g.id)}" title="Revisar etiquetas (admin)" aria-label="Revisar etiquetas">✔</button>`:""}
       ${g.video?`<a class="iconb play" href="${esc(g.video)}" target="_blank" rel="noopener" title="Ver video" aria-label="Ver video">▶</a>`:""}
