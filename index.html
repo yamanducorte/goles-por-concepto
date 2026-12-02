@@ -539,6 +539,9 @@ dialog.sgd{margin:auto;width:min(420px,calc(100vw - 24px));border:1px solid var(
 .gl-who{display:inline-flex;align-items:center;gap:5px;font:600 12px var(--cond);letter-spacing:.03em;color:var(--tiza);padding:3px 9px 3px 7px;border-radius:999px;background:color-mix(in srgb,var(--tiza) 8%,transparent);white-space:nowrap}
 .gl-who::before{content:"⚽";font-size:11px}
 .gl-who b{color:var(--tiza2);font-weight:600} .gl-who i{font-style:normal;color:var(--amarillo);font-size:11px}
+.mt-sec{display:flex;align-items:center;gap:12px;margin:18px 2px 2px;font:700 13px var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--oro)}
+.mt-sec:first-child{margin-top:4px}
+.mt-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--oro) 55%,transparent),transparent)}
 </style>
 <style id="intro-css">
 #introGate{position:fixed;inset:0;z-index:10000;background:#050b06;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .7s}
@@ -919,7 +922,7 @@ function backfillMatchFlags(){
   /* Planillas viejas o JSON importados no traen la marca "sin gol": se recupera desde la planilla base. */
   const key = m => [m.cat,m.tipo,(m.rival||"").toLowerCase(),m.orden].join("|");
   const flags = new Map(SEED.matches.map(m=>[key(m), m]));
-  state.matches.forEach(m=>{ const s = flags.get(key(m)); if(s){ if(s.sg && !m.sg) m.sg = true; if(s.estado && !m.estado) m.estado = s.estado; } });
+  state.matches.forEach(m=>{ const s = flags.get(key(m)); if(s){ if(s.sg && !m.sg && m.estado!=="no grabado") m.sg = true; if(s.estado && !m.estado) m.estado = s.estado; } });
 }
 function mergeSeed(){
   /* Planilla nueva: se conservan etiquetas/notas ya cargadas en cada gol, los goles creados a mano, los adjuntos y la sincronización. */
@@ -1467,6 +1470,20 @@ function goalLine(g, hl){
   </div>${notes?`<div class="rv-notes">${notes}</div>`:""}${isOpen?reviewPanel(g):""}${g.nota?`<div class="gl-note" style="border-bottom:1px solid var(--cal)"><span>${esc(g.nota)}</span></div>`:""}`;
 }
 
+const FIN_APERTURA = "2026-08-18";
+function torneoDe(g){
+  const f = g.fase || (g.goals.concat(g.matches).find(x=>x.fase)||{}).fase;
+  if(f==="Amistoso" || g.goals.concat(g.matches).some(x=>esAmist(x))) return "Amistosos";
+  if(g.fecha) return g.fecha <= FIN_APERTURA ? "Apertura" : "Clausura";
+  return f==="Apertura"||f==="Clausura" ? f : null;
+}
+function conTorneos(groups, card){
+  let cur = null, out = "";
+  groups.forEach(g=>{ const t = torneoDe(g) || cur;
+    if(t && t!==cur){ out += '<h3 class="mt-sec"><span>'+esc(t)+'</span></h3>'; cur = t; }
+    out += card(g); });
+  return out;
+}
 function matchCard(g, forceOpen){
   const files = (state.attach && state.attach[g.key]) || [];
   const open = forceOpen || ui.expandedKeys.has(g.key);
@@ -1501,7 +1518,7 @@ function matchCard(g, forceOpen){
     <div class="mc-top">
       <button type="button" class="mc-drag" aria-label="Mover partido (arrastrá, o usá flechas arriba/abajo)" title="Arrastrá para mover">⋮⋮</button>
       <button class="mc-head" data-act="togglecard" data-key="${esc(g.key)}">
-        <span class="mc-rival"><span class="vs">vs</span> ${esc(g.rival||"Rival s/d")}${g.fase?` <small class="mc-fase">${esc(g.fase)}</small>`:""}</span>${flag}
+        <span class="mc-rival"><span class="vs">vs</span> ${esc(g.rival||"Rival s/d")}</span>${flag}
         ${files.length?`<span class="mc-attn" title="${files.length} archivo${files.length>1?"s":""} adjunto${files.length>1?"s":""}">📎${files.length>1?files.length:""}</span>`:""}
         ${rvDots}<span class="mc-fecha">${g.fecha?fmtFecha(g.fecha):"s/f"}</span>
         ${scoreHtml}
@@ -1600,7 +1617,7 @@ function renderCategoria(cat){
       </div>
     </div>
     ${groups.length ? `
-    <div class="matchlist">${groups.map(g=>matchCard(g, forceOpenKeys.has(g.key))).join("")}</div>
+    <div class="matchlist">${conTorneos(groups, g=>matchCard(g, forceOpenKeys.has(g.key)))}</div>
     <p class="hint">Tocá una tarjeta para ver los goles; arrastrá ⋮⋮ para reordenar los partidos; tocá una etiqueta para filtrar.${(state.matchOrder[cat]||[]).length?` <button type="button" class="reset-order" data-act="resetorder">Volver al orden original</button>`:""}</p>` :
     `<div class="empty">No hay partidos con este filtro.<br><button class="btn" data-act="clearf">Limpiar filtros</button></div>`}
   </section>
