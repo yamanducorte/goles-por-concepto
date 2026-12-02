@@ -527,6 +527,9 @@ dialog.sgd{margin:auto;width:min(420px,calc(100vw - 24px));border:1px solid var(
 .ng-l{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;color:var(--amarillo)}
 .ng-in{width:64px;font:700 18px var(--cond);text-align:center;color:var(--amarillo);background:var(--campo);border:1px solid var(--amarillo);border-radius:10px;padding:6px 4px}
 .ng-in:focus{outline:2px solid var(--amarillo);outline-offset:1px}
+.dh-sg{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:4px;padding-left:12px;border-left:1px solid var(--cal)}
+.dh-sg .dh-n{color:var(--tiza)!important}
+.dh-sg span{font-family:var(--cond);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tiza2);max-width:9em}
 </style>
 <style id="intro-css">
 #introGate{position:fixed;inset:0;z-index:10000;background:#050b06;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .7s}
@@ -707,7 +710,7 @@ const catLabel = id => (CATS.find(c=>c.id===id)||{label:id}).label;
 
 const CONCEPT_TAGS = [
   "Juego aéreo frontal","Juego aéreo lateral","Juego aéreo","Gol de salida",
-  "Saque lateral","Pelota quieta","Remate media distancia",
+  "Pelota quieta","Remate media distancia",
   "Contragolpe","Penal","Pérdidas en salida","Pressing alto y transición inmediata",
   "ZF ataque vertical","Juego en profundidad","Pase filtrado","Duelo ganado","Duelo perdido"
 ];
@@ -1272,7 +1275,7 @@ document.addEventListener("change",e=>{
   if(v==null) delete m.goles; else m.goles = v;
   m._u = Date.now(); sync.dirty = true; save(); render(); toast("Guardado");
 });
-function sgCount(scopeCat,tipo){ return state.matches.filter(m=>(scopeCat==null||scopeCat==="ALL"||m.cat===scopeCat) && m.tipo===tipo && m.sg).length; }
+function sgCount(scopeCat,tipo){ return state.matches.filter(m=>(scopeCat==null||scopeCat==="ALL"||m.cat===scopeCat) && m.tipo===tipo && (m.sg || (m.estado==="no grabado" && m.goles===0))).length; }
 /* Dashboard de barras horizontales: muestra solo el lado activo (ui.fTipo), el que se eligió arriba de la página. */
 function mirrorChart(scopeCat, clickable, tagList, withSG, desg){
   const tipo = ui.fTipo==="R" ? "R" : "M";
@@ -1291,7 +1294,7 @@ function mirrorChart(scopeCat, clickable, tagList, withSG, desg){
   let head = "";
   if(rows.length){
     const top = rows[0];
-    head = `<div class="dash-head ${tipo}"><div class="dh-n">${tot}</div><div class="dh-t"><b>goles ${word}</b><span>Más repetido: <em>${esc(top.t)}</em> (${top.n})</span></div></div>`;
+    head = `<div class="dash-head ${tipo}"><div class="dh-n">${tot}</div><div class="dh-t"><b>goles ${word}</b><span>Más repetido: <em>${esc(top.t)}</em> (${top.n})</span></div>${withSG?`<div class="dh-sg" title="Partidos en los que ${tipo==="M"?"no marcamos":"no nos marcaron"}"><div class="dh-n">${sgCount(scopeCat,tipo)}</div><span>${tipo==="M"?"partidos sin marcar":"partidos sin recibir"}</span></div>`:""}</div>`;
   }
   const rowHtml = rows.map((x,i)=>{
     const w = Math.max(4, x.n/max*100);
@@ -1312,7 +1315,7 @@ function mirrorChart(scopeCat, clickable, tagList, withSG, desg){
       <span class="drow-top"><span class="drow-label">${tipo==="M"?"Partidos sin marcar":"Partidos sin recibir"}</span><span class="drow-n">${n}</span><span class="drow-pct">part.</span></span>
     </div>`;
   }
-  return `<div class="dash ${tipo}">${head}<div class="drows">${rowHtml}${sgHtml}</div>${pie}</div>`;
+  return `<div class="dash ${tipo}">${head}<div class="drows">${rowHtml}</div>${pie}</div>`;
 }
 
 
